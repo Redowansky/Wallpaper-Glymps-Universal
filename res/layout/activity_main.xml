@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#121212">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Glymps"
+        android:textSize="28sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Lock Glymps clone — a fresh Picsum photo every time the screen turns on, on lock screen + home screen."
+        android:textColor="#BBBBBB"
+        android:textSize="14sp" />
+
+    <Switch
+        android:id="@+id/swEnabled"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Enabled"
+        android:textColor="#FFFFFF"
+        android:checked="true" />
+
+    <CheckBox
+        android:id="@+id/cbWifiOnly"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Wi-Fi only (like the original)"
+        android:textColor="#FFFFFF"
+        android:checked="true" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Applies to: lock screen + home screen"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Source: Picsum, at your screen's own size (Moto 1080x2400, Redmi 1080x2340)"
+        android:textColor="#BBBBBB"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/btnNow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Change wallpaper now" />
+
+    <Button
+        android:id="@+id/btnBattery"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Allow background running (battery)" />
+
+    <Button
+        android:id="@+id/btnRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Use root to whitelist (KernelSU)" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Status: not run yet"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Keep this app running in the background (tap the battery button above and allow it) so it can hear the screen turning on/off. It now changes when the screen turns OFF too — that's the original Glymps recommended mode, so the next wake already has a new photo. It changes at most once every 30 seconds."
+        android:textColor="#888888"
+        android:textSize="13sp" />
+
+</LinearLayout>
