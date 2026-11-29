@@ -44,6 +44,28 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:text="Timer"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <Spinner
+        android:id="@+id/spInterval"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="∞ = change every 30 seconds, always — lock or not. Other options = minimum gap between changes."
+        android:textColor="#BBBBBB"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Applies to: lock screen + home screen"
         android:textColor="#FFFFFF"
         android:textSize="15sp" />
@@ -90,7 +112,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Keep this app running in the background (tap the battery button above and allow it) so it can hear the screen turning on/off. It now changes when the screen turns OFF too — that's the original Glymps recommended mode, so the next wake already has a new photo. It changes at most once every 30 seconds."
+        android:text="Keep this app running in the background (tap the battery button above and allow it) so it can hear the screen turning on/off. It also changes on a timer — see Timer above — even if you never lock the phone."
         android:textColor="#888888"
         android:textSize="13sp" />
 

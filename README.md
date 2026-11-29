@@ -6,7 +6,7 @@ Glymps is a tiny Android app that brings back **Lock Glymps** from EvolutionX �
 
 The original lived inside EvolutionX's Settings + SystemUI, so it couldn't be ported to other ROMs. Glymps rebuilds it as a standalone app, so it runs on **any** Android phone, any ROM.
 
-![Version](https://img.shields.io/badge/version-1.3-blue)
+![Version](https://img.shields.io/badge/version-1.4.1-blue)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-green)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 ![Source](https://img.shields.io/badge/wallpapers-Picsum-orange)
@@ -78,6 +78,9 @@ No Gradle — the manual no-Gradle flow (aapt2 → javac → d8 → zipalign →
 Needs JDK 17 + Android SDK (`platforms/android-34`, `build-tools/34.0.0`) — see `build.sh` for paths.
 
 ## 📜 Changelog
+
+### v1.4 — 2026-11-27
+- Timer option: **∞ Every 30 seconds — always** (changes even if you never lock the phone), or **1 / 5 / 30 / 60 / 120 minutes** as the minimum gap between changes. The timer runs in the background service, screen on/off still triggers a change too.
 
 ### v1.3 — 2026-11-27
 - Auto-detect screen size: Picsum is now asked for your phone's exact resolution (Moto `1080×2400`, Redmi `1080×2340`), fixing the cropped/stretched 16:9 photo from v1.0–1.2

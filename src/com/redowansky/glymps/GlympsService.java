@@ -31,13 +31,36 @@ import java.util.Locale;
 public class GlympsService extends Service {
     public static final String ACTION_CHANGE_NOW = "com.redowansky.glymps.CHANGE_NOW";
     private static final String TAG = "Glymps";
-    private static final long MIN_INTERVAL_MS = 30000; // at most once per 30s
     private static final int NOTIF_ID = 1;
     private static final String CHANNEL_ID = "glymps";
 
     private BroadcastReceiver screenReceiver;
     private volatile long lastChangeMs = 0;
     private volatile boolean changing = false;
+    private android.os.Handler timerHandler;
+    private Runnable timerRunnable;
+
+    private long getIntervalMs() {
+        SharedPreferences p = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE);
+        return p.getLong(MainActivity.KEY_INTERVAL, 30000);
+    }
+
+    private void scheduleTimer() {
+        if (timerHandler == null) timerHandler = new android.os.Handler();
+        if (timerRunnable == null) {
+            timerRunnable = new Runnable() {
+                @Override public void run() {
+                    // Timer tick: change even if the screen never turned off.
+                    // Quiet skip if a screen change just happened within the interval.
+                    changeWallpaper(false, true);
+                    scheduleTimer();
+                }
+            };
+        }
+        timerHandler.removeCallbacks(timerRunnable);
+        long interval = getIntervalMs();
+        timerHandler.postDelayed(timerRunnable, interval);
+    }
 
     @Override
     public void onCreate() {
@@ -69,6 +92,7 @@ public class GlympsService extends Service {
         f.addAction(Intent.ACTION_SCREEN_OFF);
         f.addAction(Intent.ACTION_USER_PRESENT);
         registerReceiver(screenReceiver, f);
+        scheduleTimer();
     }
 
     @Override
@@ -128,11 +152,21 @@ public class GlympsService extends Service {
         p.edit().putString(MainActivity.KEY_STATUS, s).apply();
     }
 
+    private String intervalLabel(long ms) {
+        if (ms <= 30000) return "30s";
+        if (ms < 60000) return (ms / 1000) + "s";
+        return (ms / 60000) + " min";
+    }
+
     private String now() {
         return new SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(new Date());
     }
 
     public void changeWallpaper(final boolean forced) {
+        changeWallpaper(forced, false);
+    }
+
+    public void changeWallpaper(final boolean forced, final boolean quietSkip) {
         SharedPreferences prefs = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE);
         if (!prefs.getBoolean(MainActivity.KEY_ENABLED, true)) {
             Log.i(TAG, "disabled, skipping");
@@ -144,9 +178,12 @@ public class GlympsService extends Service {
             return;
         }
         long nowMs = System.currentTimeMillis();
-        if (!forced && nowMs - lastChangeMs < MIN_INTERVAL_MS) {
+        long interval = getIntervalMs();
+        if (!forced && nowMs - lastChangeMs < interval) {
             Log.i(TAG, "too soon since last change, skipping");
-            setStatus("Status: heard screen event at " + now() + " — skipped, changed less than 30s ago (already fresh for this wake)");
+            if (!quietSkip) {
+                setStatus("Status: heard screen event at " + now() + " — skipped, changed less than " + intervalLabel(interval) + " ago (already fresh for this wake)");
+            }
             return;
         }
         if (changing) return;
@@ -208,6 +245,9 @@ public class GlympsService extends Service {
 
     @Override
     public void onDestroy() {
+        if (timerHandler != null && timerRunnable != null) {
+            timerHandler.removeCallbacks(timerRunnable);
+        }
         if (screenReceiver != null) {
             try { unregisterReceiver(screenReceiver); } catch (Exception ignored) {}
         }

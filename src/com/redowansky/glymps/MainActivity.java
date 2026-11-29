@@ -11,11 +11,27 @@ import android.widget.CompoundButton;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+
 public class MainActivity extends Activity {
     public static final String PREFS = "glymps";
     public static final String KEY_ENABLED = "enabled";
     public static final String KEY_WIFI_ONLY = "wifi_only";
     public static final String KEY_STATUS = "status";
+    public static final String KEY_INTERVAL = "interval_ms";
+
+    // Timer options: ∞ = every 30s always, then 1 / 5 / 30 / 60 / 120 minutes
+    public static final long[] INTERVAL_VALUES = {30000, 60000, 300000, 1800000, 3600000, 7200000};
+    public static final String[] INTERVAL_LABELS = {
+        "\u221E  Every 30 seconds — always",
+        "1 minute",
+        "5 minutes",
+        "30 minutes",
+        "60 minutes",
+        "120 minutes"
+    };
 
     private TextView tvStatus;
     private SharedPreferences prefs;
@@ -33,6 +49,30 @@ public class MainActivity extends Activity {
 
         swEnabled.setChecked(prefs.getBoolean(KEY_ENABLED, true));
         cbWifiOnly.setChecked(prefs.getBoolean(KEY_WIFI_ONLY, true));
+
+        Spinner spInterval = findViewById(R.id.spInterval);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_spinner_item, INTERVAL_LABELS);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spInterval.setAdapter(adapter);
+        long savedInterval = prefs.getLong(KEY_INTERVAL, 30000);
+        int sel = 0;
+        for (int i = 0; i < INTERVAL_VALUES.length; i++) {
+            if (INTERVAL_VALUES[i] == savedInterval) sel = i;
+        }
+        spInterval.setSelection(sel);
+        spInterval.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
+                long v = INTERVAL_VALUES[pos];
+                if (prefs.getLong(KEY_INTERVAL, 30000) != v) {
+                    prefs.edit().putLong(KEY_INTERVAL, v).apply();
+                    // Restart the service so its timer picks up the new interval
+                    stopService(new Intent(MainActivity.this, GlympsService.class));
+                    restartService();
+                }
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
 
         swEnabled.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(CompoundButton b, boolean checked) {
